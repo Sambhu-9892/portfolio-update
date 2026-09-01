@@ -1,0 +1,1505 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Under Maintenance | Samyam Bista</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080b10;
+            --card: #0d1117;
+            --border: #1c2530;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --green: #3fb950;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 40px 20px;
+
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    rgba(63, 185, 80, 0.08),
+                    transparent 35%
+                ),
+                var(--bg);
+
+            color: var(--text);
+
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+        .logo {
+            width: 64px;
+            height: 64px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 25px;
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+
+            background: rgba(13, 17, 23, 0.8);
+
+            font-family: monospace;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 7px 13px;
+
+            border: 1px solid rgba(63, 185, 80, 0.25);
+            border-radius: 999px;
+
+            background: rgba(63, 185, 80, 0.06);
+
+            color: #7ee787;
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: var(--green);
+
+            box-shadow: 0 0 10px var(--green);
+
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .4;
+                transform: scale(.8);
+            }
+        }
+
+        h1 {
+            font-size: clamp(42px, 8vw, 76px);
+            line-height: 1;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: var(--green);
+        }
+
+        .subtitle {
+            max-width: 600px;
+
+            margin: auto;
+            margin-bottom: 30px;
+
+            color: var(--muted);
+
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           TERMINAL
+        ========================= */
+
+        .terminal {
+            overflow: hidden;
+
+            text-align: left;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            margin-bottom: 35px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .35);
+        }
+
+        .terminal-header {
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 15px;
+
+            border-bottom: 1px solid var(--border);
+
+            background: #0b0f14;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .terminal-dots span {
+            width: 11px;
+            height: 11px;
+
+            border-radius: 50%;
+
+            background: #30363d;
+        }
+
+        .terminal-title {
+            flex: 1;
+
+            text-align: center;
+
+            margin-right: 45px;
+
+            color: #6e7681;
+
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .terminal-body {
+            padding: 20px;
+
+            font-family:
+                "SFMono-Regular",
+                Consolas,
+                "Liberation Mono",
+                monospace;
+
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .prompt {
+            color: var(--green);
+        }
+
+        .command {
+            color: var(--text);
+        }
+
+        .output {
+            color: var(--muted);
+        }
+
+        .success {
+            color: #7ee787;
+        }
+
+        .cursor {
+            display: inline-block;
+
+            width: 8px;
+            height: 16px;
+
+            background: var(--green);
+
+            vertical-align: middle;
+
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 45% {
+                opacity: 1;
+            }
+
+            46%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           DINO GAME
+        ========================= */
+
+        .game-section {
+            margin-top: 10px;
+        }
+
+        .game-title {
+            margin-bottom: 7px;
+
+            font-family: monospace;
+
+            color: var(--text);
+
+            font-size: 18px;
+        }
+
+        .game-subtitle {
+            margin-bottom: 18px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .game-wrapper {
+            position: relative;
+
+            width: 100%;
+
+            overflow: hidden;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            background: #0b0f14;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .3);
+        }
+
+        #game {
+            display: block;
+
+            width: 100%;
+            height: 260px;
+
+            cursor: pointer;
+
+            touch-action: manipulation;
+        }
+
+        .game-overlay {
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            pointer-events: none;
+        }
+
+        .game-message {
+            display: none;
+
+            padding: 18px 25px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            background: rgba(8, 11, 16, .92);
+
+            font-family: monospace;
+
+            text-align: center;
+        }
+
+        .game-message strong {
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: var(--green);
+
+            font-size: 18px;
+        }
+
+        .game-message small {
+            color: var(--muted);
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+
+            padding: 10px 14px;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--muted);
+
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .game-stats span {
+            color: var(--green);
+        }
+
+        /* =========================
+           LINKS
+        ========================= */
+
+        .links {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin-top: 30px;
+        }
+
+        .links a {
+            padding: 9px 15px;
+
+            border: 1px solid var(--border);
+            border-radius: 8px;
+
+            color: var(--muted);
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: .2s;
+        }
+
+        .links a:hover {
+            color: var(--text);
+
+            border-color: #30363d;
+
+            background: #0d1117;
+
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 30px;
+
+            color: #484f58;
+
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            #game {
+                height: 220px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         MAINTENANCE
+    ========================== -->
+
+    <div class="logo">
+        &lt;<span>/</span>&gt;
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        System maintenance in progress
+    </div>
+
+    <h1>
+        Be right <span>back.</span>
+    </h1>
+
+    <p class="subtitle">
+        My portfolio is currently undergoing some upgrades.
+        I'm deploying a few improvements, fixing things,
+        and making the infrastructure slightly less chaotic.
+    </p>
+
+    <div class="terminal">
+
+        <div class="terminal-header">
+
+            <div class="terminal-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="terminal-title">
+                samyam@portfolio ~
+            </div>
+
+        </div>
+
+        <div class="terminal-body">
+
+            <div>
+                <span class="prompt">samyam@portfolio:~$</span>
+                <span class="command"> ./deploy.sh</span>
+            </div>
+
+            <div class="output">
+                → Checking services...
+            </div>
+
+            <div class="success">
+                ✓ Infrastructure is healthy
+            </div>
+
+            <div class="output">
+                → Deploying portfolio updates...
+            </div>
+
+            <div class="output">
+                → Optimizing containers...
+            </div>
+
+            <div class="success">
+                ✓ CI/CD pipeline running
+            </div>
+
+            <div>
+                <span class="prompt">samyam@portfolio:~$</span>
+                <span class="cursor"></span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- =========================
+         DINO GAME
+    ========================== -->
+
+    <section class="game-section">
+
+        <div class="game-title">
+            <span style="color:#3fb950;">$</span>
+            kill-time.sh
+        </div>
+
+        <div class="game-subtitle">
+            While you're waiting... try not to crash the deployment 🦖
+        </div>
+
+        <div class="game-wrapper">
+
+            <canvas id="game"></canvas>
+
+            <div class="game-overlay">
+
+                <div
+                    class="game-message"
+                    id="gameMessage"
+                >
+                    <strong id="messageTitle">
+                        GAME OVER
+                    </strong>
+
+                    <small id="messageText">
+                        Press SPACE to restart
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="game-stats">
+
+                <div>
+                    SCORE:
+                    <span id="score">00000</span>
+                </div>
+
+                <div>
+                    BEST:
+                    <span id="best">00000</span>
+                </div>
+
+                <div>
+                    SPEED:
+                    <span id="speed">1.0x</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         LINKS
+    ========================== -->
+
+    <div class="links">
+
+        <a
+            href="https://github.com/"
+            target="_blank"
+        >
+            GitHub ↗
+        </a>
+
+        <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+        >
+            LinkedIn ↗
+        </a>
+
+        <a href="mailto:hello@example.com">
+            Email ↗
+        </a>
+
+    </div>
+
+    <footer>
+        © 2026 Samyam Bista · Built & deployed with caffeine.
+    </footer>
+
+</div>
+
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const scoreElement = document.getElementById("score");
+const bestElement = document.getElementById("best");
+const speedElement = document.getElementById("speed");
+
+const gameMessage = document.getElementById("gameMessage");
+const messageTitle = document.getElementById("messageTitle");
+const messageText = document.getElementById("messageText");
+
+
+function resizeCanvas() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    canvas.width = rect.width * devicePixelRatio;
+    canvas.height = rect.height * devicePixelRatio;
+
+    ctx.setTransform(
+        devicePixelRatio,
+        0,
+        0,
+        devicePixelRatio,
+        0,
+        0
+    );
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+
+
+let gameRunning = true;
+let gameStarted = false;
+
+let score = 0;
+
+let bestScore =
+    Number(localStorage.getItem("dinoBestScore")) || 0;
+
+bestElement.textContent =
+    String(bestScore).padStart(5, "0");
+
+let speed = 6;
+
+let frame = 0;
+
+let spawnTimer = 0;
+
+let groundOffset = 0;
+
+
+
+const dino = {
+
+    x: 60,
+
+    y: 0,
+
+    width: 38,
+
+    height: 42,
+
+    velocityY: 0,
+
+    gravity: 0.85,
+
+    jumpPower: -15,
+
+    grounded: true,
+
+    ducking: false,
+
+    draw() {
+
+        const h = this.ducking ? 28 : this.height;
+
+        const y =
+            this.y + (this.height - h);
+
+        ctx.fillStyle = "#e6edf3";
+
+        /*
+            Body
+        */
+
+        ctx.fillRect(
+            this.x + 8,
+            y + 8,
+            22,
+            h - 8
+        );
+
+        /*
+            Head
+        */
+
+        ctx.fillRect(
+            this.x + 18,
+            y,
+            20,
+            20
+        );
+
+        /*
+            Snout
+        */
+
+        ctx.fillRect(
+            this.x + 34,
+            y + 8,
+            10,
+            9
+        );
+
+        /*
+            Tail
+        */
+
+        ctx.fillRect(
+            this.x,
+            y + 16,
+            10,
+            7
+        );
+
+        /*
+            Eye
+        */
+
+        ctx.fillStyle = "#080b10";
+
+        ctx.fillRect(
+            this.x + 31,
+            y + 5,
+            3,
+            3
+        );
+
+  
+        if (this.grounded) {
+
+            const animation =
+                Math.floor(frame / 6) % 2;
+
+            if (animation === 0) {
+
+                ctx.fillStyle = "#e6edf3";
+
+                ctx.fillRect(
+                    this.x + 10,
+                    y + h - 3,
+                    7,
+                    12
+                );
+
+                ctx.fillRect(
+                    this.x + 24,
+                    y + h - 7,
+                    7,
+                    12
+                );
+
+            } else {
+
+                ctx.fillStyle = "#e6edf3";
+
+                ctx.fillRect(
+                    this.x + 10,
+                    y + h - 7,
+                    7,
+                    12
+                );
+
+                ctx.fillRect(
+                    this.x + 24,
+                    y + h - 3,
+                    7,
+                    12
+                );
+            }
+
+        } else {
+
+            ctx.fillStyle = "#e6edf3";
+
+            ctx.fillRect(
+                this.x + 10,
+                y + h - 5,
+                7,
+                10
+            );
+
+            ctx.fillRect(
+                this.x + 24,
+                y + h - 5,
+                7,
+                10
+            );
+        }
+    },
+
+    jump() {
+
+        if (!gameRunning) {
+
+            restartGame();
+
+            return;
+        }
+
+        if (!gameStarted) {
+
+            gameStarted = true;
+        }
+
+        if (this.grounded) {
+
+            this.velocityY =
+                this.jumpPower;
+
+            this.grounded = false;
+        }
+    },
+
+    duck() {
+
+        if (!gameRunning) return;
+
+        this.ducking = true;
+    },
+
+    update() {
+
+        const groundY =
+            canvas.clientHeight - 65;
+
+        this.velocityY +=
+            this.gravity;
+
+        this.y +=
+            this.velocityY;
+
+        if (
+            this.y >=
+            groundY - this.height
+        ) {
+
+            this.y =
+                groundY - this.height;
+
+            this.velocityY = 0;
+
+            this.grounded = true;
+        }
+    }
+};
+
+
+let obstacles = [];
+
+
+function createObstacle() {
+
+    const groundY =
+        canvas.clientHeight - 65;
+
+    const type =
+        Math.random() > 0.25
+            ? "cactus"
+            : "double";
+
+    let width =
+        type === "double" ? 45 : 25;
+
+    let height =
+        type === "double" ? 50 : 40;
+
+    obstacles.push({
+
+        x: canvas.clientWidth + 30,
+
+        y: groundY - height,
+
+        width,
+
+        height,
+
+        type
+    });
+}
+
+
+function drawObstacle(obstacle) {
+
+    ctx.fillStyle = "#3fb950";
+
+    const x = obstacle.x;
+    const y = obstacle.y;
+
+    /*
+        Main cactus
+    */
+
+    ctx.fillRect(
+        x + 8,
+        y,
+        10,
+        obstacle.height
+    );
+
+    /*
+        Left arm
+    */
+
+    ctx.fillRect(
+        x,
+        y + 17,
+        10,
+        7
+    );
+
+    ctx.fillRect(
+        x,
+        y + 10,
+        7,
+        14
+    );
+
+    /*
+        Right arm
+    */
+
+    ctx.fillRect(
+        x + 18,
+        y + 25,
+        8,
+        7
+    );
+
+    ctx.fillRect(
+        x + 20,
+        y + 18,
+        7,
+        14
+    );
+
+    /*
+        Second cactus
+    */
+
+    if (obstacle.type === "double") {
+
+        ctx.fillRect(
+            x + 32,
+            y + 10,
+            9,
+            obstacle.height - 10
+        );
+
+        ctx.fillRect(
+            x + 26,
+            y + 25,
+            9,
+            7
+        );
+    }
+}
+
+
+/* =========================
+   CLOUDS
+========================= */
+
+let clouds = [
+
+    {
+        x: 150,
+        y: 40,
+        width: 55
+    },
+
+    {
+        x: 480,
+        y: 70,
+        width: 45
+    },
+
+    {
+        x: 750,
+        y: 35,
+        width: 60
+    }
+];
+
+
+function drawCloud(cloud) {
+
+    ctx.fillStyle =
+        "rgba(139,148,158,.12)";
+
+    ctx.fillRect(
+        cloud.x,
+        cloud.y,
+        cloud.width,
+        5
+    );
+
+    ctx.fillRect(
+        cloud.x + 10,
+        cloud.y - 5,
+        cloud.width - 25,
+        5
+    );
+
+    ctx.fillRect(
+        cloud.x + 20,
+        cloud.y - 10,
+        cloud.width - 35,
+        5
+    );
+}
+
+
+/* =========================
+   GROUND
+========================= */
+
+function drawGround() {
+
+    const groundY =
+        canvas.clientHeight - 60;
+
+    ctx.strokeStyle =
+        "#30363d";
+
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        0,
+        groundY
+    );
+
+    ctx.lineTo(
+        canvas.clientWidth,
+        groundY
+    );
+
+    ctx.stroke();
+
+
+    /*
+        Moving ground pixels
+    */
+
+    groundOffset -= speed;
+
+    if (groundOffset < -30) {
+
+        groundOffset = 0;
+    }
+
+    ctx.fillStyle =
+        "#30363d";
+
+    for (
+        let x = groundOffset;
+        x < canvas.clientWidth;
+        x += 35
+    ) {
+
+        ctx.fillRect(
+            x,
+            groundY + 10,
+            15,
+            2
+        );
+    }
+}
+
+
+/* =========================
+   COLLISION
+========================= */
+
+function collision(a, b) {
+
+    const padding = 7;
+
+    return (
+
+        a.x + padding <
+        b.x + b.width
+
+        &&
+
+        a.x +
+        a.width -
+        padding >
+        b.x
+
+        &&
+
+        a.y + padding <
+        b.y + b.height
+
+        &&
+
+        a.y +
+        a.height -
+        padding >
+        b.y
+    );
+}
+
+
+function checkCollision() {
+
+    for (const obstacle of obstacles) {
+
+        if (
+            collision(
+                dino,
+                obstacle
+            )
+        ) {
+
+            gameOver();
+
+            return;
+        }
+    }
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+function gameOver() {
+
+    gameRunning = false;
+
+    if (score > bestScore) {
+
+        bestScore = score;
+
+        localStorage.setItem(
+            "dinoBestScore",
+            bestScore
+        );
+
+        bestElement.textContent =
+            String(bestScore).padStart(5, "0");
+    }
+
+    messageTitle.textContent =
+        "DEPLOYMENT FAILED";
+
+    messageText.textContent =
+        "Press SPACE or click to restart";
+
+    gameMessage.style.display =
+        "block";
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restartGame() {
+
+    gameRunning = true;
+
+    gameStarted = true;
+
+    score = 0;
+
+    speed = 6;
+
+    frame = 0;
+
+    spawnTimer = 0;
+
+    obstacles = [];
+
+    dino.y =
+        canvas.clientHeight -
+        65 -
+        dino.height;
+
+    dino.velocityY = 0;
+
+    dino.grounded = true;
+
+    dino.ducking = false;
+
+    gameMessage.style.display =
+        "none";
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+function updateScore() {
+
+    if (!gameStarted) return;
+
+    score += 0.02;
+
+    const displayScore =
+        Math.floor(score);
+
+    scoreElement.textContent =
+        String(displayScore).padStart(5, "0");
+
+    /*
+        Increase speed
+    */
+
+    speed =
+        6 +
+        Math.min(
+            8,
+            displayScore / 250
+        );
+
+    speedElement.textContent =
+        (speed / 6).toFixed(1) + "x";
+}
+
+
+/* =========================
+   GAME LOOP
+========================= */
+
+function gameLoop() {
+
+    frame++;
+
+    const width =
+        canvas.clientWidth;
+
+    const height =
+        canvas.clientHeight;
+
+    /*
+        Clear canvas
+    */
+
+    ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    /*
+        Clouds
+    */
+
+    for (const cloud of clouds) {
+
+        cloud.x -= speed * 0.15;
+
+        if (
+            cloud.x +
+            cloud.width <
+            0
+        ) {
+
+            cloud.x =
+                width + Math.random() * 200;
+
+            cloud.y =
+                25 +
+                Math.random() * 60;
+        }
+
+        drawCloud(cloud);
+    }
+
+
+    /*
+        Ground
+    */
+
+    drawGround();
+
+
+    /*
+        Game updates
+    */
+
+    if (gameRunning && gameStarted) {
+
+        dino.update();
+
+        /*
+            Spawn obstacles
+        */
+
+        spawnTimer--;
+
+        if (spawnTimer <= 0) {
+
+            createObstacle();
+
+            spawnTimer =
+                70 +
+                Math.random() * 80 -
+                Math.min(
+                    30,
+                    score / 50
+                );
+        }
+
+
+        /*
+            Move obstacles
+        */
+
+        for (const obstacle of obstacles) {
+
+            obstacle.x -= speed;
+        }
+
+
+        /*
+            Remove old obstacles
+        */
+
+        obstacles =
+            obstacles.filter(
+                obstacle =>
+                    obstacle.x +
+                    obstacle.width >
+                    -50
+            );
+
+
+        updateScore();
+
+        checkCollision();
+    }
+
+
+    /*
+        Draw obstacles
+    */
+
+    for (const obstacle of obstacles) {
+
+        drawObstacle(obstacle);
+    }
+
+
+    /*
+        Draw dino
+    */
+
+    dino.draw();
+
+
+    /*
+        Start message
+    */
+
+    if (
+        !gameStarted &&
+        gameRunning
+    ) {
+
+        ctx.fillStyle =
+            "#8b949e";
+
+        ctx.font =
+            "13px monospace";
+
+        ctx.textAlign =
+            "center";
+
+        ctx.fillText(
+            "PRESS SPACE OR CLICK TO START",
+            width / 2,
+            height / 2
+        );
+
+        ctx.textAlign =
+            "left";
+    }
+
+
+    requestAnimationFrame(
+        gameLoop
+    );
+}
+
+
+/* =========================
+   KEYBOARD CONTROLS
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.code === "Space" ||
+            event.code === "ArrowUp"
+        ) {
+
+            event.preventDefault();
+
+            dino.jump();
+        }
+
+        if (
+            event.code === "ArrowDown"
+        ) {
+
+            event.preventDefault();
+
+            dino.ducking = true;
+        }
+
+        if (
+            event.code === "KeyR"
+        ) {
+
+            restartGame();
+        }
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    function (event) {
+
+        if (
+            event.code === "ArrowDown"
+        ) {
+
+            dino.ducking = false;
+        }
+    }
+);
+
+
+/* =========================
+   MOUSE / TOUCH
+========================= */
+
+canvas.addEventListener(
+    "pointerdown",
+    function () {
+
+        dino.jump();
+    }
+);
+
+
+/* =========================
+   START
+========================= */
+
+dino.y =
+    canvas.clientHeight -
+    65 -
+    dino.height;
+
+gameLoop();
+
+</script>
+
+</body>
+</html>
+```
+ 
