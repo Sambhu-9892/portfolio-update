@@ -1,0 +1,74 @@
+# ==========================================================================
+#  Deploys the static portfolio to GitHub Pages on every push to `main`.
+#
+#  One-time setup (see README "Deploying to GitHub Pages"):
+#    1. Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#    2. Create the repository and push this project to `main`
+#    3. Update VITE_BASE in `.env` to `/<your-repo-name>/`
+# ==========================================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Allows a manual re-run from the Actions tab.
+  workflow_dispatch:
+
+# Restrict write access to the default token (deploy permissions only).
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel an in-flight deployment; queue instead.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          # Falls back to the repository name when VITE_BASE is not set, so the
+          # site works from a project subpath without editing any file.
+          VITE_BASE: ${{ vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
