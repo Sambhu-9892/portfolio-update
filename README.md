@@ -32,19 +32,23 @@ The build outputs to `dist/`. Lint and type-check pass cleanly.
 
 ## Deploying to GitHub Pages
 
-This portfolio is configured as a GitHub Pages *project site* (served from `/<repo>/`). One-time setup:
+Deployed via GitHub Actions. One-time setup:
 
-1. Create a GitHub repository for this project (e.g. `portfolio`).
-2. Push this code to `main`.
-3. In GitHub, go to **Settings → Pages → Build and deployment → Source = GitHub Actions**.
-4. The included workflow (`.github/workflows/deploy.yml`) builds, lints, type-checks and deploys automatically on every push to `main`. If `VITE_BASE` is not set in repository variables, it falls back to `/<repo-name>/`.
-5. (Optional) Add a custom domain: set a `CNAME` file in `public/` and configure DNS. The canonical/OG tags detect the origin at runtime.
+1. Push this code to `main`.
+2. In GitHub, go to **Settings → Pages → Build and deployment → Source = GitHub Actions**.
+3. `.github/workflows/deploy.yml` builds, lints, type-checks and deploys automatically on every push to `main`.
 
 ### Base path
 
-Vite's `base` is read from `VITE_BASE`. For a project site, set `VITE_BASE=/your-repo-name/` (with trailing slash). For a user/org site (`<user>.github.io`) set `/`. For local dev keep `/`.
+`vite.config.ts` decides the base automatically, in this order:
 
-Repository variables (`Settings → Secrets and variables → Actions → Variables`) can be used to set `VITE_BASE` so the workflow builds with the correct subpath.
+1. **`VITE_BASE`** — explicit override (env file or repository variable). Always wins.
+2. **`public/CNAME`** — if present, the site is served from the root of a custom domain, so `base` becomes `/`.
+3. **Fallback** — `/`, correct for local development and user/org sites.
+
+This site has `public/CNAME` set to `www.samyambista.com.np`, so it builds with `base: '/'`.
+
+> **Do not set a `VITE_BASE` repository variable** unless you want to override the CNAME detection. A leftover `VITE_BASE=/portfolio-update/` produces absolute asset URLs that 404 on the custom domain and render a blank page — that exact symptom. The `github.io` URL redirects to the custom domain once Pages has a CNAME configured.
 
 ## Personal information
 
@@ -76,11 +80,11 @@ Each project keeps honest scope notes (learning exercise vs production) and neve
 
 ## Architecture notes
 
-- **GitHub Pages safe**: all asset paths are base-aware (`assetUrl`), `public/.nojekyll` is included, `robots.txt` + `sitemap.xml` friendly. The 404 fallback is not required because the site is a fully static SPA of separate pages (scroll-based single page) — no client-side routes that would 404 on refresh under a subpath.
-- **Accessibility**: semantic HTML, keyboard focus states, accessible button names, reduced motion respected, one `<h1>` per page, external links use `rel="noreferrer noopener"`.
-- **Responsive**: tested across mobile, tablet and desktop; no horizontal scrolling on viewports that matter.
-- **Performance**: lightweight, Vite code-splitting, no unnecessary dependencies.
-- **SEO**: runtime canonical + OG/Twitter URLs (computed from the deployment origin), JSON-LD Person schema, proper meta tags.
+- **GitHub Pages safe**: all asset paths are base-aware (`assetUrl`), `public/.nojekyll` is included, and `robots.txt`/`sitemap.xml` are generated. No 404 fallback is needed because this is a single scroll-based page with no client-side routes.
+- **Accessibility**: semantic HTML, keyboard focus states, accessible button names, reduced motion respected, one `<h1>`, external links use `rel="noreferrer noopener"`.
+- **Responsive**: tested across mobile, tablet and desktop; no horizontal scrolling.
+- **Performance**: one JS bundle (~146 kB gzip) and one stylesheet (~9 kB gzip), no unused dependencies.
+- **SEO**: static meta tags plus runtime `canonical` / `og:url` / `og:image` / `twitter:*` resolved from the real origin, JSON-LD Person schema, `sitemap.xml`, `robots.txt`.
 
 ## Smoke tests
 

@@ -100,12 +100,11 @@ export const seo = {
     'GitHub Pages portfolio',
   ],
   /**
-   * The canonical production URL. Leave `''` and the site auto-detects the
-   * URL it is served from (works for both `/` and `/<repo>/` deployments).
-   * Fill it in only if you know the final address, e.g.
-   *   'https://<your-username>.github.io'
+   * The canonical production URL — set to the custom domain so the canonical,
+   * Open Graph and Twitter tags are absolute and correct.
+   * Leave `''` to auto-detect whatever origin the site is served from.
    */
-  siteUrl: '',
+  siteUrl: 'https://www.samyambista.com.np',
   ogImage: 'og.png', // place at public/og.png (1200x630)
   locale: 'en_US',
 }

@@ -4,7 +4,8 @@
 #  One-time setup (see README "Deploying to GitHub Pages"):
 #    1. Settings → Pages → Build and deployment → Source: "GitHub Actions"
 #    2. Create the repository and push this project to `main`
-#    3. Update VITE_BASE in `.env` to `/<your-repo-name>/`
+#    3. Custom domain?  -> add it to public/CNAME (base becomes '/')
+#    4. No custom domain? -> base defaults to '/<repo>/' (project subpath)
 # ==========================================================================
 
 name: Deploy to GitHub Pages
@@ -52,9 +53,11 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Falls back to the repository name when VITE_BASE is not set, so the
-          # site works from a project subpath without editing any file.
-          VITE_BASE: ${{ vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
+          # Priority:
+          #   1. Repository variable VITE_BASE (if you set one)
+          #   2. public/CNAME present  -> vite.config.ts uses '/' (custom domain)
+          #   3. Fallback to '/<repo>/' so a project subpath still works
+          VITE_BASE: ${{ vars.VITE_BASE }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
