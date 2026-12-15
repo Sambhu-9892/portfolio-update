@@ -9,10 +9,10 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "test:smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
-    "framer-motion": "^13.4.4",
     "lucide-react": "^0.556.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"

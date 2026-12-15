@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#05070b" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171717" />
 
     <!-- ===================== Primary SEO ===================== -->
-    <title>Samyam Bista | Cybersecurity &amp; DevOps</title>
+    <title>Samyam Bista | Network &amp; DevOps</title>
     <meta
       name="description"
-      content="Cybersecurity and DevOps portfolio of Samyam Bista, featuring projects in cloud infrastructure, Kubernetes, Docker, network security, SAST, intrusion detection and Linux administration."
+      content="Interactive terminal portfolio of Samyam Bista — Network and DevOps Intern working with AWS, Docker, Kubernetes, CI/CD, Linux, networking and offensive security."
     />
     <meta
       name="keywords"
@@ -22,20 +22,20 @@
     <!-- ===================== Open Graph ===================== -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Samyam Bista" />
-    <meta property="og:title" content="Samyam Bista | Cybersecurity &amp; DevOps" />
+    <meta property="og:title" content="Samyam Bista | Network &amp; DevOps" />
     <meta
       property="og:description"
-      content="Cybersecurity and DevOps portfolio of Samyam Bista — Kubernetes, Docker, AWS, network security, SAST and Linux administration."
+      content="A simulated Linux workstation and developer portfolio: terminal navigation, projects in Kubernetes, Docker, AWS, CI/CD, networking and security."
     />
     <meta property="og:image" content="./og.png" />
     <meta property="og:locale" content="en_US" />
 
     <!-- ===================== Twitter / X ===================== -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Samyam Bista | Cybersecurity &amp; DevOps" />
+    <meta name="twitter:title" content="Samyam Bista | Network &amp; DevOps" />
     <meta
       name="twitter:description"
-      content="Cybersecurity and DevOps portfolio — Kubernetes, Docker, AWS, network security, SAST and Linux administration."
+      content="Terminal-style developer portfolio — Kubernetes, Docker, AWS, CI/CD, networking and offensive security."
     />
     <meta name="twitter:image" content="./og.png" />
 
@@ -62,39 +62,27 @@
       />
     </noscript>
 
-    <!-- Applies the saved theme before first paint to avoid a flash. -->
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme')
-          document.documentElement.classList.toggle('light', stored === 'light')
-          document.documentElement.classList.toggle('dark', stored !== 'light')
-        } catch (error) {
-          document.documentElement.classList.add('dark')
-        }
-      })()
-    </script>
-
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Samyam Bista",
         "jobTitle": "Network and DevOps Intern",
-        "description": "Cybersecurity and DevOps enthusiast — BCCS student at Deerwalk Institute of Technology, Kathmandu, Nepal. Interests in red teaming, cloud security, DevSecOps, networking and Linux administration.",
+        "description": "Cloud and cybersecurity enthusiast — BCCS student at Deerwalk Institute of Technology, Kathmandu, Nepal. Interests in cloud infrastructure, infrastructure automation, networking, system administration and offensive security.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Kathmandu",
           "addressCountry": "NP"
         },
         "knowsAbout": [
-          "Cybersecurity",
           "DevOps",
+          "Cloud infrastructure",
           "Kubernetes",
           "Docker",
           "AWS",
           "Linux",
-          "Networking",
+          "Computer networking",
+          "CI/CD",
           "Static Application Security Testing",
           "Intrusion Detection"
         ]
@@ -104,9 +92,9 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="padding: 2rem; font-family: system-ui, sans-serif; color: #dbe2ec; background: #05070b">
-        <h1>Samyam Bista — Cybersecurity &amp; DevOps</h1>
-        <p>This portfolio needs JavaScript enabled to display. Reach me on LinkedIn or GitHub.</p>
+      <div style="padding: 2rem; font-family: ui-monospace, monospace; color: #e5e5e5; background: #171717">
+        <h1>Samyam Bista — Network &amp; DevOps</h1>
+        <p>This terminal portfolio needs JavaScript enabled to display. Reach me on LinkedIn or GitHub.</p>
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

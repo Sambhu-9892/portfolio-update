@@ -1,129 +1,141 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import { CornerDownLeft } from 'lucide-react'
-
-export interface TerminalLine {
-  /** Command typed before the prompt, e.g. "whoami". */
-  command?: string
-  /** Output text. */
-  output?: string
-  /** Optional comment shown dimmed at the end of the line. */
-  comment?: string
-}
+import { useCallback, useRef, useState } from 'react'
+import { RotateCcw } from 'lucide-react'
+import { bannerCompact } from '../data/terminal'
+import { useAsciiColumns } from '../hooks/useAsciiColumns'
+import type { TerminalEntryView } from '../hooks/useTerminal'
+import { complete } from '../utils/commandParser'
+import { plainText } from '../utils/output'
+import { TerminalHeader } from './TerminalHeader'
+import { TerminalInput } from './TerminalInput'
+import { usePromptTip } from '../hooks/usePromptTip'
+import { TerminalOutput } from './TerminalOutput'
 
 interface TerminalProps {
-  lines: TerminalLine[]
-  title?: string
-  className?: string
-  /** Typing speed in ms per character. */
-  speed?: number
+  entries: TerminalEntryView[]
+  onRun: (input: string) => void
+  /** Wipes the output — `clear`, Ctrl+L, the red window button. */
+  onClear: () => void
+  /** Brings the welcome screen back. */
+  onRestart: () => void
+  onHistoryStep: (direction: 'previous' | 'next', current: string) => string | null
+  onNotice: (text: string) => void
+  animate: boolean
+  onToggleSidebar?: () => void
 }
 
 /**
- * Decorative, non-interactive terminal. It only *looks* like a shell — no
- * commands are executed and nothing is read from the user's machine.
+ * The terminal window: chrome, scrollback, prompt.
  *
- * Types each line in sequence, then repeats after a pause. Honours
- * `prefers-reduced-motion` by rendering the finished state immediately.
+ * All state here is ephemeral (the input value, the "copied" flash). The
+ * session itself lives in `useTerminal`, which the dock also talks to.
  */
-export function Terminal({ lines, title = 'visitor@portfolio: ~', className = '', speed = 42 }: TerminalProps) {
-  const reduceMotion = useReducedMotion()
-  const [progress, setProgress] = useState({ line: 0, typed: 0 })
-  const timerRef = useRef<number | undefined>(undefined)
+export function Terminal({
+  entries,
+  onRun,
+  onClear,
+  onRestart,
+  onHistoryStep,
+  onNotice,
+  animate,
+  onToggleSidebar,
+}: TerminalProps) {
+  const [value, setValue] = useState('')
+  const [copied, setCopied] = useState(false)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const columns = useAsciiColumns(scrollRef)
+  const tip = usePromptTip()
 
-  // With reduced motion the finished state is derived, never animated to.
-  const visibleLines = reduceMotion ? lines.length : progress.line
-  const typed = reduceMotion ? Infinity : progress.typed
+  const submit = useCallback(() => {
+    const command = value
+    setValue('')
+    onRun(command)
+  }, [onRun, value])
 
-  const current = useMemo(() => lines[visibleLines] ?? null, [lines, visibleLines])
-  const currentCommand = current?.command ?? ''
+  const handleHistoryStep = useCallback(
+    (direction: 'previous' | 'next') => {
+      const next = onHistoryStep(direction, value)
+      if (next !== null) setValue(next)
+    },
+    [onHistoryStep, value],
+  )
 
-  useEffect(() => {
-    if (reduceMotion) return
+  /**
+   * Tab completion. A single match is inserted silently; several matches print
+   * the candidate list above the prompt, which is what a real shell does.
+   */
+  const handleComplete = useCallback(() => {
+    const result = complete(value)
 
-    // Wait for a new line to appear before typing it.
-    if (!current) {
-      const pause = window.setTimeout(() => setProgress({ line: 0, typed: 0 }), 2800)
-      return () => window.clearTimeout(pause)
+    if (!result) return
+
+    if (result.candidates.length === 1) {
+      setValue(result.value)
+      return
     }
 
-    if (typed <= currentCommand.length) {
-      timerRef.current = window.setTimeout(
-        () => setProgress((value) => ({ ...value, typed: value.typed + 1 })),
-        speed,
-      )
-    } else {
-      // Command finished — reveal the output.
-      timerRef.current = window.setTimeout(
-        () => setProgress((value) => ({ ...value, line: Math.min(value.line + 1, lines.length) })),
-        340,
-      )
+    if (result.value !== value) {
+      setValue(result.value)
+      return
     }
 
-    return () => window.clearTimeout(timerRef.current)
-  }, [current, currentCommand, lines.length, reduceMotion, speed, typed])
+    onNotice(result.candidates.join('    '))
+  }, [onNotice, value])
+
+  /** Copies the transcript as plain text, including the prompt lines. */
+  const copyTranscript = useCallback(async () => {
+    const text = entries
+      .map((entry) => {
+        const prompt = entry.command ? `$ ${entry.command}\n` : ''
+        return `${prompt}${plainText(entry.lines)}`
+      })
+      .join('\n\n')
+
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      onNotice('clipboard is unavailable in this browser.')
+    }
+  }, [entries, onNotice])
 
   return (
-    <div
-      className={`surface overflow-hidden shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] ${className}`}
-      role="img"
-      aria-label={`Terminal showing: ${lines.map((line) => [line.command, line.output].filter(Boolean).join(' ')).join('; ')}`}
-    >
-      {/* Window chrome */}
-      <div className="flex items-center gap-2 border-b border-ink-700 bg-ink-800/80 px-4 py-2.5">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-rose-400/70" />
-          <span className="size-2.5 rounded-full bg-amber-400/70" />
-          <span className="size-2.5 rounded-full bg-emerald-400/70" />
-        </span>
-        <p className="ml-1 truncate font-mono text-[11px] text-mist-400">{title}</p>
-        <span className="ml-auto rounded border border-ink-600 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-mist-400">
-          visual only
-        </span>
-      </div>
+    <section className="window min-h-0 flex-1" aria-label="Interactive terminal">
+      <TerminalHeader
+        onClear={onClear}
+        onCopy={copyTranscript}
+        copied={copied}
+        onToggleSidebar={onToggleSidebar}
+      />
 
-      {/* Output */}
-      <div className="space-y-1 p-4 font-mono text-[13px] leading-relaxed sm:p-5 sm:text-sm">
-        {lines.slice(0, visibleLines).map((line, index) => (
-          <div key={`${line.command ?? 'line'}-${index}`}>
-            {line.command ? (
-              <p className="text-mist-100">
-                <span className="text-accent">$</span> <span className="text-accent-soft">{line.command}</span>
-              </p>
-            ) : null}
-            {line.output ? (
-              <p className="pl-4 text-mist-300">
-                {line.output}
-                {line.comment ? <span className="text-mist-400"> {line.comment}</span> : null}
-              </p>
-            ) : null}
-          </div>
-        ))}
+      <TerminalOutput
+        entries={entries}
+        animate={animate}
+        columns={columns}
+        compactArt={bannerCompact}
+        scrollRef={scrollRef}
+      />
 
-        {/* Currently typing line */}
-        {current ? (
-          <div aria-hidden="true">
-            {current.command ? (
-              <p className="text-mist-100">
-                <span className="text-accent">$</span>{' '}
-                <span className="text-accent-soft">
-                  {currentCommand.slice(0, Math.max(typed, 0))}
-                  <span className="animate-blink -mb-0.5 inline-block h-4 w-2 bg-accent align-middle" />
-                </span>
-              </p>
-            ) : null}
-            {current.output && typed > currentCommand.length ? (
-              <p className="pl-4 text-mist-300">{current.output}</p>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
+      <TerminalInput
+        value={value}
+        onChange={setValue}
+        onSubmit={submit}
+        onHistoryStep={handleHistoryStep}
+        onComplete={handleComplete}
+        onClear={onClear}
+        tip={tip}
+      />
 
-      {/* Footer hint */}
-      <div className="flex items-center gap-2 border-t border-ink-700/70 bg-ink-900/60 px-4 py-2 font-mono text-[11px] text-mist-400 sm:px-5">
-        <CornerDownLeft className="size-3" aria-hidden="true" />
-        <span>nothing here actually executes — it’s a static page</span>
-      </div>
-    </div>
+      {entries.length === 0 ? (
+        <button
+          type="button"
+          onClick={onRestart}
+          className="absolute inset-x-0 top-1/2 mx-auto flex w-fit -translate-y-1/2 items-center gap-2 rounded-full border border-ws-500 bg-ws-700 px-4 py-2 font-mono text-xs text-ws-300 transition-colors hover:border-ws-400 hover:text-ws-100"
+        >
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+          Terminal cleared — restart the session
+        </button>
+      ) : null}
+    </section>
   )
 }

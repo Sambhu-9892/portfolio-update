@@ -10,6 +10,7 @@
  *
  *  Quick checklist before you push:
  *    [ ] email / phone / github / linkedin
+ *    [ ] avatar.src              -> drop a photo at public/avatar.png
  *    [ ] resumeFile              -> the PDF in public/
  *    [ ] projects[].repoUrl      -> enables the "Code" button
  *    [ ] VITE_BASE in .env       -> match your GitHub Pages repo name
@@ -25,27 +26,49 @@ import type { ProjectLinks } from './data/types'
 
 export const name = 'Samyam Bista'
 
-export const initials = 'SB'
+export const initials = 'spy'
 
-/** Used in the hero, the contact card and the footer. */
-export const role = 'Cybersecurity & DevOps Enthusiast'
+/** Username shown in the terminal prompt. */
+export const user = 'samyam'
 
-/** The role as it appears on your CV — used where accuracy matters. */
-export const currentRole = 'DevOps & IT Intern at Deerwalk Groups'
+/** Short role, shown under the name in the sidebar and in `whoami`. */
+export const role = 'Network and DevOps Intern'
 
-export const headline = 'Building secure systems and automating infrastructure.'
+/** Longer role used for meta tags and the `neofetch` block. */
+export const roleLong = 'Cloud and Cybersecurity Enthusiast'
 
-/** Short line under the headline in the hero section. */
+/** Role as it appears on your CV — used where accuracy matters. */
+export const currentRole = 'Network and DevOps Intern at Deerwalk Groups'
+
+export const headline = 'Building, automating, and securing systems.'
+
+/** One line describing what the work actually involves. */
 export const tagline =
-  'I containerise applications, deploy them to Kubernetes, wire up monitoring — and then look for the weak points I just shipped.'
+  'Containerising applications, deploying them to Kubernetes, wiring up monitoring — then going back through what I shipped looking for the weak points.'
 
-/** Longer form of the role, used for meta tags and the about page. */
-export const roleLong = 'Cybersecurity, DevOps, Cloud & Networking'
+export const location = 'Kathmandu, Nepal'
 
-export const location = 'Mitrapark, Kathmandu, Nepal'
+/** Badges in the sidebar. Set `''` to hide a badge entirely. */
+export const availability = 'Available for internships'
+export const remoteWork = 'Open to remote work'
 
-/** Short availability/status pill in the hero. */
-export const availability = 'Sixth-semester CSIT student · DevOps & IT Intern at Deerwalk Groups'
+/* -------------------------------------------------------------------------- */
+/*  Avatar                                                                     */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Profile image. `public/avatar.svg` ships with the repo as a placeholder.
+ * To use a photo instead, drop a square image in `public/` and change `src`:
+ *
+ *     src: 'avatar.png'
+ *
+ * If the file is missing the UI falls back to the monogram, so a wrong path
+ * never renders as a broken image.
+ */
+export const avatar = {
+  src: 'avatar.svg',
+  alt: `${name} — profile photo`,
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Contact & social links                                                     */
@@ -67,36 +90,61 @@ export const blog: string = ''
 
 /* -------------------------------------------------------------------------- */
 /*  Résumé                                                                    */
-/*                                                                            */
-/*  Your CV lives at public/resume.pdf. Rename the file? Update this too.     */
-/*  The download button appears automatically once the file is deployed.      */
 /* -------------------------------------------------------------------------- */
 
+/** Your CV lives at public/resume.pdf. Rename the file? Update this too. */
 export const resumeFile = 'resume.pdf'
+
+/* -------------------------------------------------------------------------- */
+/*  Terminal workstation                                                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Identity of the fake workstation shown on screen. Everything here is purely
+ * cosmetic — the terminal executes a small, safe command set implemented in
+ * `src/utils/terminalCommands.ts` and never touches a real shell.
+ */
+export const workstation = {
+  /** Prompt user — `samyam@portfolio`. */
+  user,
+  host: 'portfolio',
+  /** Title-bar path: `samyam@portfolio:~/projects`. */
+  path: '~/',
+  /** What `pwd` prints. */
+  cwd: '/home/samyam/portfolio',
+  /** What `neofetch` reports as the operating system. */
+  os: 'Portfolio Workstation 1.0 (terminal)',
+  kernel: '6.1.0-workstation',
+  shell: '/bin/sb',
+  terminal: 'xterm-256color',
+  /** Timezone used by the top-bar clock and the `date` command. */
+  timezone: 'Asia/Kathmandu',
+  uptimeDays: 1284,
+}
 
 /* -------------------------------------------------------------------------- */
 /*  SEO                                                                       */
 /* -------------------------------------------------------------------------- */
 
 export const seo = {
-  title: 'Samyam Bista | Cybersecurity & DevOps',
+  title: 'Samyam Bista | Network & DevOps',
   description:
-    'Cybersecurity and DevOps portfolio of Samyam Bista, featuring projects in cloud infrastructure, Kubernetes, Docker, network security, SAST, intrusion detection and Linux administration.',
+    'Terminal-style developer portfolio of Samyam Bista — Network and DevOps Intern exploring cloud infrastructure, Kubernetes, Docker, AWS, networking and offensive security.',
   keywords: [
     'Samyam Bista',
+    'devops portfolio',
+    'cloud portfolio',
     'cybersecurity portfolio',
-    'DevOps portfolio',
+    'terminal portfolio',
     'Kubernetes',
     'Docker',
     'AWS',
     'Linux',
-    'network security',
-    'SAST',
+    'networking',
+    'Scapy',
     'Semgrep',
+    'OWASP Top 10',
     'intrusion detection',
-    'Ansible',
-    'OWASP Juice Shop',
-    'bug bounty',
     'GitHub Pages portfolio',
   ],
   /**
@@ -113,18 +161,25 @@ export const seo = {
 /*  Education                                                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * NOTE: `program` is what your registration or transcript calls the degree.
+ * Set it to the exact official title.
+ */
 export const education = [
   {
     institution: 'Deerwalk Institute of Technology',
-    degree: 'B.Sc. in Computer Science and Information Technology',
+    program: 'BCCS',
+    /** Full official degree title, shown as the sub-line. */
+    degree: 'Bachelor of Computer Science and Cyber Security',
     period: 'Dec 2023 – Present',
     status: 'Sixth semester',
+    location: 'Kathmandu, Nepal',
     description:
-      'Studying networks, operating systems, databases, software engineering and security — and applying them in hands-on infrastructure and security work.',
+      'Studying networking, operating systems, databases, software engineering and security — and applying them in hands-on infrastructure and security work.',
     focus: [
-      'Cybersecurity',
-      'Cloud computing',
       'Networking',
+      'Cloud computing',
+      'Cybersecurity',
       'DevOps',
       'System administration',
       'Software engineering',
@@ -133,9 +188,11 @@ export const education = [
   },
   {
     institution: 'Pathshala Nepal Foundation',
+    program: '+2',
     degree: 'NEB +2 in Biology',
     period: 'Apr 2021 – Apr 2023',
     status: 'Completed',
+    location: 'Kathmandu, Nepal',
     description: 'Higher secondary education (NEB +2).',
     focus: [],
     highlight: false,
@@ -176,7 +233,7 @@ export function socialLinks(): { label: string; href: string; handle: string }[]
     links.push({
       label: 'LinkedIn',
       href: linkedin,
-      handle: linkedin.replace(/^https?:\/\/www\./, ''),
+      handle: linkedin.replace(/^https?:\/\/(www\.)?/, ''),
     })
   }
   if (twitter) {

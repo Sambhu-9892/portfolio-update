@@ -1,12 +1,12 @@
 {
-  "name": "Samyam Bista | Cybersecurity & DevOps",
+  "name": "Samyam Bista | Network & DevOps",
   "short_name": "Samyam Bista",
-  "description": "Cybersecurity and DevOps portfolio of Samyam Bista.",
+  "description": "Terminal-style developer portfolio of Samyam Bista — Network and DevOps Intern.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#05070b",
-  "theme_color": "#05070b",
+  "background_color": "#171717",
+  "theme_color": "#171717",
   "icons": [
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]

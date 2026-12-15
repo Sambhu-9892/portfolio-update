@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { applySeoMeta } from './lib/seo'
-import './index.css'
+import './styles/globals.css'
 
 const container = document.getElementById('root')
 

@@ -8,6 +8,7 @@ import {
   Scale,
   Server,
   Shield,
+  Terminal,
   Workflow,
 } from 'lucide-react'
 import { projectLinks } from '../config'
@@ -25,6 +26,44 @@ import type { Project, ProjectLinks } from './types'
  */
 
 export const projects: Project[] = [
+  /* -------------------------------------------------- This very website -- */
+  {
+    id: 'terminal-portfolio',
+    title: 'Terminal Portfolio',
+    summary:
+      'This site: an interactive terminal-style portfolio built as a simulated Linux workstation, where every command is a real, working navigation path.',
+    category: 'devops',
+    kind: 'Web application',
+    status: 'This site',
+    icon: Terminal,
+    accent: 'cyan',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Lucide React', 'GitHub Actions'],
+    problem:
+      'Most developer portfolios are a scrolling page of badges. I wanted something that shows how I think about tools: a small command interpreter, a clean state model, and no backend at all.',
+    solution:
+      'A terminal window that parses input, resolves commands and aliases, keeps session history, completes with Tab, and prints structured output. The same commands drive the floating dock, so the shell and the navigation can never disagree. Panels are lazy-loaded, the shell never spawns a process, and the build deploys to GitHub Pages from a workflow.',
+    architectureLabel: 'How the shell works',
+    architecture: [
+      { label: 'TerminalInput', note: 'Keyboard, history, Tab completion' },
+      { label: 'commandParser', note: 'Tokenise + validate input' },
+      { label: 'terminalCommands', note: 'Command implementations' },
+      { label: 'useTerminal', note: 'Entries + session state' },
+      { label: 'TerminalOutput', note: 'Tone-coloured output' },
+      { label: 'SectionOverlay', note: 'Matching visual panel', accent: true },
+    ],
+    highlights: [
+      'Real command parser with aliases, argument handling and typed output tokens.',
+      'Command history with ↑ / ↓ navigation, Tab completion and Ctrl+L to clear.',
+      'The floating dock dispatches the same commands as the keyboard, so both stay in sync.',
+      'Static build with relative asset paths, so it works at a repository subpath.',
+      'Deployed to GitHub Pages by GitHub Actions on every push to main.',
+    ],
+    scopeNote:
+      'A portfolio front-end. The shell is an interpreter over a fixed command table — it is not a sandbox and it does not run shell commands.',
+    links: {},
+    featured: true,
+  },
+
   /* ---------------------------------------------------------------- SAST -- */
   {
     id: 'sast-semgrep',

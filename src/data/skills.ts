@@ -16,24 +16,71 @@ import type { SkillCategory } from './types'
  *  SKILLS  —  categorised, no invented percentages
  * ============================================================================
  *
- *  Grouped roughly the way the CV groups them, with a short note on *how* each
- *  tool is used. No progress bars and no "Python 90%" — a percentage would be
- * a made-up number.
+ *  Ordered the way the portfolio talks about them: languages, then frameworks,
+ *  then the cloud/DevOps stack, then networking, then security. Each item can
+ *  carry a short note on *how* the tool is used — no progress bars and no
+ *  "Python 90%", because a percentage would be a made-up number.
  */
 export const skillCategories: SkillCategory[] = [
   {
+    id: 'languages',
+    title: 'Languages',
+    icon: Braces,
+    accent: 'cyan',
+    description: 'Languages I use to automate, analyse and build.',
+    groups: [
+      {
+        label: 'Core',
+        items: [
+          { name: 'Python', note: 'Security tooling, pipelines, Flask APIs' },
+          { name: 'JavaScript', note: 'Application and automation scripts' },
+          { name: 'TypeScript', note: 'Typed frontends' },
+          { name: 'Bash', note: 'Linux automation and pipelines' },
+          { name: 'SQL', note: 'Queries against MySQL, PostgreSQL, SQLite' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'frameworks',
+    title: 'Frameworks & Tools',
+    icon: Server,
+    accent: 'cyan',
+    description: 'Application frameworks, runtimes and interfaces.',
+    groups: [
+      {
+        label: 'Frontend',
+        items: [
+          { name: 'React' },
+          { name: 'Next.js' },
+          { name: 'TypeScript' },
+        ],
+      },
+      {
+        label: 'Backend',
+        items: [
+          { name: 'Node.js' },
+          { name: 'Flask', note: 'APIs and backends' },
+          { name: 'Express.js' },
+          { name: 'NestJS', note: 'ARMS-360 backend' },
+          { name: 'REST APIs' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'cloud',
-    title: 'Cloud & Infrastructure',
+    title: 'Cloud',
     icon: Cloud,
     accent: 'sky',
-    description: 'AWS services, Linux administration and web servers.',
+    description: 'AWS services and Linux administration.',
     groups: [
       {
         label: 'AWS',
         items: [
-          { name: 'Amazon Web Services', note: 'EC2, S3, IAM, CloudWatch' },
           { name: 'Amazon EC2', note: 'Sizing, AMI selection, key pairs' },
           { name: 'Amazon S3', note: 'Scalable file storage integration' },
+          { name: 'AWS IAM', note: 'Credentials and permissions' },
           { name: 'AWS CloudWatch', note: 'Metrics, logs, alarms' },
           { name: 'Security groups', note: 'Inbound / outbound rules' },
         ],
@@ -41,17 +88,17 @@ export const skillCategories: SkillCategory[] = [
       {
         label: 'Servers',
         items: [
-          { name: 'Linux Administration', note: 'Ubuntu & Fedora servers' },
+          { name: 'Linux', note: 'Ubuntu and Fedora administration' },
           { name: 'Apache Web Server' },
           { name: 'Nginx Web Server', note: 'Reverse proxy and load balancing' },
-          { name: 'Windows' },
+          { name: 'PM2', note: 'Node.js process management' },
         ],
       },
     ],
   },
   {
     id: 'cicd',
-    title: 'CI/CD & Automation',
+    title: 'DevOps & CI/CD',
     icon: Terminal,
     accent: 'emerald',
     description: 'Pipelines, configuration management and version control.',
@@ -59,9 +106,9 @@ export const skillCategories: SkillCategory[] = [
       {
         label: 'Pipelines',
         items: [
+          { name: 'CI/CD', note: 'Build → test → deploy' },
           { name: 'Jenkins', note: 'Self-hosted pipelines' },
           { name: 'GitHub Actions' },
-          { name: 'CI/CD Pipelines', note: 'Build → test → deploy' },
         ],
       },
       {
@@ -109,15 +156,15 @@ export const skillCategories: SkillCategory[] = [
         items: [
           { name: 'Prometheus', note: 'Metrics collection and scraping' },
           { name: 'Grafana', note: 'Dashboards and visualisation' },
-          { name: 'Application Monitoring' },
-          { name: 'Log Analysis' },
+          { name: 'Application monitoring' },
+          { name: 'Log analysis' },
         ],
       },
     ],
   },
   {
     id: 'networking',
-    title: 'Infrastructure & Networking',
+    title: 'Networking',
     icon: Network,
     accent: 'violet',
     description: 'Connectivity, addressing, DNS and troubleshooting.',
@@ -125,22 +172,22 @@ export const skillCategories: SkillCategory[] = [
       {
         label: 'Core',
         items: [
-          { name: 'DNS', note: 'OpenDNS, Unbound resolver' },
-          { name: 'Network Connectivity' },
-          { name: 'Subnetting' },
-          { name: 'Routing' },
+          { name: 'Computer networking' },
           { name: 'TCP/IP' },
           { name: 'IPv4 / IPv6' },
+          { name: 'Subnetting' },
+          { name: 'Routing', note: 'Static and dynamic' },
+          { name: 'DNS', note: 'OpenDNS, Unbound resolver' },
+          { name: 'Firewalls' },
         ],
       },
       {
         label: 'Operations',
         items: [
-          { name: 'Infrastructure Troubleshooting' },
-          { name: 'Production Support' },
+          { name: 'Network troubleshooting' },
+          { name: 'Infrastructure support' },
           { name: 'Network monitoring' },
           { name: 'GNS3', note: 'Cisco lab topologies' },
-          { name: 'Firewalls' },
           { name: 'FortiClient', note: 'VPN client' },
         ],
       },
@@ -148,73 +195,48 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'security',
-    title: 'Security & DevSecOps',
+    title: 'Security',
     icon: ShieldCheck,
     accent: 'rose',
-    description: 'Application security, testing and code analysis.',
+    description: 'Offensive security, application security and detection.',
     groups: [
       {
-        label: 'AppSec',
+        label: 'Application security',
         items: [
-          { name: 'SAST', note: 'Static analysis pipelines' },
-          { name: 'Semgrep', note: 'Custom security rules' },
-          { name: 'DAST' },
-          { name: 'Burp Suite' },
-          { name: 'Web Application Security' },
           { name: 'OWASP Top 10' },
+          { name: 'Semgrep', note: 'Custom static analysis rules' },
+          { name: 'Burp Suite', note: 'Intercepting proxy' },
+          { name: 'SAST', note: 'Static analysis pipelines' },
+          { name: 'DAST' },
         ],
       },
       {
-        label: 'Assessment',
+        label: 'Assessment & detection',
         items: [
+          { name: 'Scapy', note: 'Packet capture and analysis' },
+          { name: 'Vulnerability assessment' },
+          { name: 'Intrusion detection systems' },
+          { name: 'Isolation Forest', note: 'Anomaly detection' },
           { name: 'Nmap' },
           { name: 'Wireshark', note: 'Packet analysis' },
-          { name: 'Scapy', note: 'Packet capture in Python' },
-          { name: 'Vulnerability Testing' },
-          { name: 'Bug Bounty Reporting' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'languages',
-    title: 'Programming & Scripting',
-    icon: Braces,
-    accent: 'cyan',
-    description: 'Languages I use to automate, analyse and build.',
-    groups: [
-      {
-        label: 'Core',
-        items: [
-          { name: 'Python', note: 'Security tooling, pipelines, Flask APIs' },
-          { name: 'Bash', note: 'Linux automation' },
-          { name: 'SQL' },
-          { name: 'JavaScript' },
-        ],
-      },
-      {
-        label: 'Web',
-        items: [
-          { name: 'HTML' },
-          { name: 'CSS' },
         ],
       },
     ],
   },
   {
     id: 'databases',
-    title: 'Databases & Services',
+    title: 'Databases',
     icon: Database,
     accent: 'emerald',
-    description: 'Databases and process management I run in production.',
+    description: 'Databases I query and services I keep running.',
     groups: [
       {
         label: 'Databases',
         items: [
           { name: 'PostgreSQL' },
-          { name: 'SQLite', note: 'Network log storage in the IDS project' },
           { name: 'MySQL' },
           { name: 'MongoDB' },
+          { name: 'SQLite', note: 'Network log storage in the IDS project' },
         ],
       },
       {
@@ -226,42 +248,13 @@ export const skillCategories: SkillCategory[] = [
       },
     ],
   },
-  {
-    id: 'frameworks',
-    title: 'Frameworks & Platforms',
-    icon: Server,
-    accent: 'cyan',
-    description: 'Application frameworks and runtimes.',
-    groups: [
-      {
-        label: 'Frontend',
-        items: [
-          { name: 'Next.js' },
-          { name: 'React' },
-          { name: 'Flutter' },
-        ],
-      },
-      {
-        label: 'Backend',
-        items: [
-          { name: 'NestJS', note: 'ARMS-360 backend' },
-          { name: 'Flask', note: 'APIs and backends' },
-          { name: 'Node.js' },
-        ],
-      },
-      {
-        label: 'Interfaces',
-        items: [
-          { name: 'REST APIs' },
-          { name: 'Dockerized applications' },
-          { name: 'Linux server administration' },
-        ],
-      },
-    ],
-  },
 ]
 
-/** Flat list of every named skill, used for the summary list. */
-export const allSkillNames: string[] = skillCategories.flatMap((category) =>
-  category.groups.flatMap((group) => group.items.map((item) => item.name)),
-)
+/** Flat list of every named skill, used for the `skills` summary. */
+export const allSkillNames: string[] = [
+  ...new Set(
+    skillCategories.flatMap((category) =>
+      category.groups.flatMap((group) => group.items.map((item) => item.name)),
+    ),
+  ),
+]

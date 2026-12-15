@@ -1,0 +1,424 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Design tokens — a Linux workstation: near-black desktop, charcoal window
+   chrome, hairline borders, monospace-first type.
+   ========================================================================== */
+
+@theme {
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Desktop + surfaces */
+  --color-ws-950: #101010; /* page background behind everything */
+  --color-ws-900: #171717; /* desktop */
+  --color-ws-850: #1d1d1d; /* terminal window + sidebar */
+  --color-ws-800: #212121;
+  --color-ws-700: #242424; /* header bars, inputs, raised surfaces */
+  --color-ws-600: #2e2e2e;
+  --color-ws-500: #343434; /* borders */
+  --color-ws-400: #3d3d3d; /* hover borders */
+
+  /* Text */
+  --color-ws-100: #e5e5e5; /* primary */
+  --color-ws-300: #b4b4b4;
+  --color-ws-400: #929292; /* muted */
+
+  /* Terminal accents */
+  --color-term-blue: #60a5fa;
+  --color-term-green: #4ade80;
+  --color-term-yellow: #facc15;
+  --color-term-red: #f87171;
+  --color-term-cyan: #22d3ee;
+  --color-term-violet: #a78bfa;
+  --color-term-pink: #f472b6;
+
+  /* Window control dots */
+  --color-dot-red: #ff5f57;
+  --color-dot-yellow: #febc2e;
+  --color-dot-green: #28c840;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    /* Floating dock height + breathing room, used to pad scroll containers. */
+    --dock-height: 4.25rem;
+  }
+
+  * {
+    border-color: var(--color-ws-500);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ws-900 font-mono text-ws-100 antialiased;
+    /* The desktop is a fixed viewport app: the terminal scrolls, not the page. */
+    overflow: hidden;
+    overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-term-blue) 32%, transparent);
+    color: var(--color-ws-100);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-term-blue);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ws-100 font-medium tracking-tight text-balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Inputs inherit the terminal look instead of the browser default. */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  input[type='text'] {
+    background-color: transparent;
+  }
+
+  /* Scrollbars — thin, desktop-like, only visible where content scrolls. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ws-500) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-ws-500);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-ws-400);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- Shell -- */
+
+  /* The terminal window: charcoal panel, hairline border, no heavy shadow. */
+  .window {
+    @apply relative flex min-h-0 flex-col overflow-hidden rounded-lg border border-ws-500 bg-ws-850;
+  }
+
+  /* Window / panel title bar. */
+  .window-bar {
+    @apply relative flex shrink-0 items-center gap-3 border-b border-ws-500 bg-ws-700 px-3 py-2;
+  }
+
+  /* macOS-style window control dots. `group` reveals the icon on hover. */
+  .window-dot {
+    @apply grid size-3 cursor-pointer place-items-center rounded-full text-black/70
+      transition-transform duration-150 hover:scale-110;
+  }
+
+  .window-dot-red {
+    @apply bg-dot-red/85 hover:bg-dot-red;
+  }
+
+  .window-dot-yellow {
+    @apply bg-dot-yellow/85 hover:bg-dot-yellow;
+  }
+
+  .window-dot-green {
+    @apply bg-dot-green/85 hover:bg-dot-green;
+  }
+
+  /* Sidebar surface. */
+  .rail {
+    @apply min-h-0 overflow-y-auto overscroll-contain border-ws-500 bg-ws-850;
+  }
+
+  /* Hairline separator. */
+  .rule {
+    @apply border-ws-500;
+  }
+
+  /* ---------------------------------------------------------------- Chips -- */
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded border border-ws-500 bg-ws-700 px-2 py-0.5
+      font-mono text-[11px] leading-5 text-ws-300;
+  }
+
+  .chip-accent {
+    @apply border-term-blue/40 bg-term-blue/10 text-term-blue;
+  }
+
+  /* -------------------------------------------------------------- Buttons -- */
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-ws-500
+      bg-ws-700 px-3 py-2 font-mono text-xs text-ws-100 transition-colors duration-150
+      hover:border-ws-400 hover:bg-ws-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply w-full border-term-blue/50 bg-term-blue/15 text-term-blue
+      hover:border-term-blue/80 hover:bg-term-blue/25;
+  }
+
+  /* Icon-only control (window dots, social links, dock items). */
+  .btn-icon {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-transparent
+      text-ws-400 transition-colors duration-150 hover:border-ws-500 hover:bg-ws-700 hover:text-ws-100;
+  }
+
+  /* Prose inside panels reads better in the sans face; code stays mono. */
+  .prose-panel {
+    @apply text-[13.5px] leading-relaxed text-ws-300;
+  }
+
+  .prose-panel strong {
+    @apply font-medium text-ws-100;
+  }
+}
+
+@layer utilities {
+  /* Floating dock: centred over the terminal area, clear of the input line.
+     `pointer-events: none` on the wrapper keeps it from swallowing clicks meant
+     for the terminal beneath it. */
+  .dock {
+    @apply pointer-events-none absolute inset-x-0 z-30 flex justify-center px-4;
+    bottom: calc(var(--dock-height) + 0.75rem);
+  }
+
+  .dock-inner {
+    @apply pointer-events-auto flex items-center gap-0.5 rounded-full border border-ws-500
+      bg-ws-850/95 p-1 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-md;
+  }
+
+  .dock-item {
+    @apply relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full
+      text-ws-400 transition-colors duration-150 hover:bg-ws-700 hover:text-ws-100
+      focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-term-blue;
+  }
+
+  .dock-item-active {
+    @apply bg-ws-700 text-term-blue;
+  }
+
+  /* Tooltip — CSS only, so it needs no positioning library. */
+  .dock-tip {
+    @apply pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 scale-95 whitespace-nowrap
+      rounded border border-ws-500 bg-ws-700 px-2 py-1 font-mono text-[11px] text-ws-100 opacity-0
+      shadow-[0_10px_24px_-16px_rgba(0,0,0,0.9)] transition duration-150;
+  }
+
+  .dock-item:hover .dock-tip,
+  .dock-item:focus-visible .dock-tip {
+    @apply scale-100 opacity-100;
+  }
+
+  /* On touch devices the tooltip would stick to the last tap, so hide it. */
+  @media (hover: none) {
+    .dock-tip {
+      @apply hidden;
+    }
+  }
+
+  /* Status dot with an optional pulse ring (see animate-pulse-ring). */
+  .status-dot {
+    @apply inline-block size-1.5 shrink-0 rounded-full bg-term-green;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-term-green) 45%, transparent);
+  }
+
+  .terminal-scroll {
+    scroll-behavior: smooth;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Overlays — the section panels and the mobile profile sheet
+   ========================================================================== */
+
+/* The section panel: a right-anchored drawer, deliberately non-modal so the
+   terminal prompt stays usable while it is open. */
+dialog.sidepanel {
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-ws-500);
+  background-color: var(--color-ws-850);
+  color: var(--color-ws-100);
+  margin: 0;
+  position: fixed;
+  inset: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(30rem, 100vw);
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+dialog.sidepanel[open] {
+  display: flex;
+  flex-direction: column;
+  animation: panel-in 180ms ease-out;
+  box-shadow: -24px 0 60px -30px rgb(0 0 0 / 0.9);
+}
+
+/* Mobile profile sheet: full-height, anchored right like a native drawer. */
+dialog.sheet {
+  padding: 0;
+  border: 0;
+  background-color: var(--color-ws-850);
+  color: var(--color-ws-100);
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(22rem, 88vw);
+  max-width: 88vw;
+  border-left: 1px solid var(--color-ws-500);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+dialog.sheet::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+dialog.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheet-in 200ms ease-out;
+}
+
+/* ==========================================================================
+   Motion — subtle by default, removed entirely on request
+   ========================================================================== */
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Boot: welcome block fades up once, line by line. */
+@keyframes boot-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility boot-line {
+  animation: boot-in 260ms ease-out both;
+}
+
+@keyframes caret-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  49%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@utility animate-caret {
+  animation: caret-blink 1.15s steps(1, end) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-term-green) 50%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .boot-line,
+  .animate-caret,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+
+  dialog.sidepanel[open],
+  dialog.sheet[open] {
+    animation: none !important;
+  }
+
+  .terminal-scroll {
+    scroll-behavior: auto !important;
+  }
+}

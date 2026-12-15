@@ -76,3 +76,75 @@ export interface SkillCategory {
   description: string
   groups: { label: string; items: SkillItem[] }[]
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Terminal                                                                   */
+/* -------------------------------------------------------------------------- */
+
+/** Colours a piece of terminal output can be painted with. */
+export type Tone = 'default' | 'muted' | 'blue' | 'green' | 'yellow' | 'red' | 'cyan' | 'violet'
+
+/** A coloured run of text. A line is a list of tokens so output can be
+ *  syntax-coloured the way a real shell colours paths, keys and links. */
+export interface OutputToken {
+  text: string
+  tone?: Tone
+  /** Slightly heavier weight, used for headings inside output. */
+  strong?: boolean
+}
+
+export interface OutputLine {
+  tokens: OutputToken[]
+  /** Blank spacer line — cheaper than an empty token list. */
+  blank?: boolean
+  /**
+   * Marks ASCII art that has a narrower variant. The terminal swaps in the
+   * compact art when the wide version would overflow, which is how the banner
+   * survives a 360px screen without being scaled down.
+   */
+  art?: boolean
+}
+
+/** Visual sections that can be opened from the terminal or the dock. */
+export type PanelId = 'about' | 'experience' | 'skills' | 'projects' | 'education' | 'contact'
+
+/** Side effects a command can request after printing its output. */
+export interface CommandEffect {
+  /** Open a visual panel alongside the terminal output. */
+  panel?: PanelId
+  /** Highlight a specific project card inside the projects panel. */
+  focusProject?: string
+  /** Wipe the visible history (the `clear` command). */
+  clear?: boolean
+}
+
+/** What every command returns. */
+export interface CommandResult {
+  lines: OutputLine[]
+  effect?: CommandEffect
+}
+
+/** Everything a command implementation is allowed to touch. */
+export interface CommandContext {
+  /** Commands entered so far this session, oldest first. */
+  history: string[]
+}
+
+/** Static description of a command, used by `help`, `man` and Tab completion. */
+export interface CommandSpec {
+  name: string
+  /** Alternative names, e.g. `ll` for `ls`. */
+  aliases?: string[]
+  summary: string
+  category: 'navigation' | 'information' | 'utility' | 'system'
+  /** Argument hint shown by `help` and `man`. */
+  usage?: string
+  /** Values offered for the first argument by Tab completion. */
+  args?: string[]
+  /**
+   * Arguments that can only be known once the whole command table exists —
+   * `man <command>` completes to the command names. Resolved lazily by the
+   * parser instead of at module-init time, which would read a half-built table.
+   */
+  completeFrom?: 'commands'
+}

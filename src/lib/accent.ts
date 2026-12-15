@@ -2,12 +2,12 @@ export type Accent = 'cyan' | 'emerald' | 'violet' | 'amber' | 'rose' | 'sky'
 
 /** Raw hex values, kept in one place so glows and tints stay consistent. */
 const ACCENT_HEX: Record<Accent, string> = {
-  cyan: '#22d3ee',
-  emerald: '#34d399',
+  cyan: '#60a5fa',
+  emerald: '#4ade80',
   violet: '#a78bfa',
-  amber: '#fbbf24',
-  rose: '#fb7185',
-  sky: '#38bdf8',
+  amber: '#facc15',
+  rose: '#f87171',
+  sky: '#22d3ee',
 }
 
 export function accentHex(accent: Accent): string {
